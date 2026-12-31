@@ -72,7 +72,7 @@ box-shadow:0 -4px 0 var(--wood),0 4px 0 var(--wood),-4px 0 0 var(--wood),4px 0 0
 <div id="tag"><div id="today" aria-live="polite">Opening the gate…</div></div>
 <div class="hud" id="say" role="status" hidden><div><div id="sayW"><p id="sayT"></p></div><span id="sayE"></span><button id="sayB" class="go" hidden></button><button id="sayC" hidden></button><button id="sayX">OK</button></div></div>
 <div id="fade"></div>
-<main id="opn" aria-label="Opening page"><div id="opT"><canvas id="opS" aria-hidden="true"></canvas><h1>Gratitude<br> garden</h1></div><button id="opB" class="go" type="button">Start</button><p id="opC">© 2026 Paeng. All rights reserved.</p></main>
+<main id="opn" aria-label="Opening page"><div id="opT"><canvas id="opS" aria-hidden="true"></canvas><h1>Gratitude<br> garden</h1></div><button id="opG" type="button" hidden>Tap anywhere</button><button id="opB" class="go" type="button">Start</button><p id="opC">© 2026 Paeng. All rights reserved.</p></main>
 <button id="mvX" type="button" aria-label="Cancel moving" title="Cancel" hidden><canvas width="32" height="32"></canvas></button>
 <div id="pad" hidden><div id="joy" role="application" aria-label="Walking pad. Drag to walk."><canvas id="joyB" width="58" height="58"></canvas><canvas id="joyK" width="26" height="26"></canvas></div></div>
 <nav class="hud" id="bar">
@@ -330,6 +330,11 @@ dialog{width:calc(100vw - 28px)}
 <style>#dL .f3.full{width:auto!important;height:clamp(128px,19vh,168px)!important;aspect-ratio:144/228;max-width:100%;object-fit:contain}
 #dL [id^=l-sh-] .f3{width:99px;height:94px;image-rendering:auto}
 @media(max-width:560px){#dL #lT{grid-template-columns:repeat(6,minmax(0,1fr))!important}#dL #lT button{grid-column:span 2}#dL #lT button:nth-child(4):nth-last-child(2),#dL #lT button:nth-child(5):last-child{grid-column:span 3}#dL #lT button:nth-child(4):last-child{grid-column:span 6}}</style>
+<style>
+#opn #opG{all:unset;box-sizing:border-box;margin:auto 0 clamp(18px,4vh,34px);min-height:62px;display:flex;align-items:center;font-family:"Jersey 25","Noto Sans Thai","Arial Narrow",ui-rounded,system-ui,sans-serif;font-size:32px;line-height:1;color:#fff6df;text-shadow:0 3px #14201a,3px 0 #14201a,-3px 0 #14201a,0 -3px #14201a;cursor:pointer;animation:opF 1.8s ease-in-out infinite}
+#opn #opG::before{content:"";position:fixed;inset:0;z-index:1}#opn #opG[hidden],#opn.gate #opB{display:none}#opn #opG:focus-visible{outline:4px solid #ffe27a;outline-offset:8px}#opn.open #opB{animation:opI .5s both,opP 1.8s .5s ease-in-out infinite}
+@keyframes opF{0%,100%{opacity:1}50%{opacity:.45}}@keyframes opI{from{opacity:0;scale:.8}to{opacity:1;scale:1}}@media(prefers-reduced-motion:reduce){#opn #opG,#opn.open #opB{animation:none}}
+</style>
 <script>
 {
 const $=i=>document.getElementById(i),T=24,TOP=12,PER=24;
@@ -2602,7 +2607,10 @@ const opnSign=()=>{{const h=$('opT').querySelector('h1');h.style.fontSize='';con
  const c=lux(o.done(),{ao:.08,rim:.06,grain:.03}),x=c.getContext('2d');lf.forEach(([a,b,i])=>x.drawImage(bloS([C.red,C.pink,C.white,C.gold,C.pink][i%5],i),a-8|0,b-8|0));
  el.width=c.width;el.height=c.height;el.getContext('2d').drawImage(c,0,0);el.style.width=c.width*2+'px';el.style.height=c.height*2+'px';el.style.left=-M*2+'px';el.style.top=-T*2+'px'};
 const opnWave=()=>{if(!OPN)return;act('wave','happy',110);setTimeout(opnWave,7000)};
-const opnGo=()=>{if(!OPN)return;const b=$('opn');OPN=false;TMP=null;const done=()=>{vm=opnVm;if(opnPl){pl=opnPl;opnPl=0;sel();size();ground();home()}document.body.classList.remove('opening');icons();hud();header()};b.classList.add('bye');b.inert=true;setTimeout(()=>b.remove(),still?0:750);if(opnPl||still){$('fade').classList.add('on');setTimeout(()=>{done();$('fade').classList.remove('on')},still?0:380)}else done();cv.focus({preventScroll:true})};
+const opnGo=()=>{if(!OPN)return;const b=$('opn');OPN=false;TMP=null;const done=()=>{vm=opnVm;if(opnPl){pl=opnPl;opnPl=0;sel();size();ground();home();songGo()}document.body.classList.remove('opening');icons();hud();header()};b.classList.add('bye');b.inert=true;setTimeout(()=>b.remove(),still?0:750);if(opnPl||still){$('fade').classList.add('on');setTimeout(()=>{done();$('fade').classList.remove('on')},still?0:380)}else done();cv.focus({preventScroll:true})};
+/* sound may only begin after a touch, so the first tap wakes the music and then Start appears */
+const opnOpen=()=>{const b=$('opn');if(!b.classList.contains('gate'))return;b.classList.remove('gate');b.classList.add('open');$('opG').hidden=true;$('opB').focus({preventScroll:true})};
+if(mode&&(window.AudioContext||window.webkitAudioContext)){$('opn').classList.add('gate');$('opG').hidden=false;$('opG').onclick=()=>{setMusic(mode);opnOpen()};try{setMusic(mode)}catch{}setTimeout(()=>ac?.state==='running'&&opnOpen(),350)}
 $('opB').onclick=()=>{sfx([67,72,76,79,84]);opnGo()};addEventListener('resize',()=>OPN&&opnSign());document.fonts?.ready.then(()=>OPN&&opnSign());opnSign();setTimeout(opnWave,1600);
 document.fonts?.ready.then(header);if(window.ResizeObserver){const ro=new ResizeObserver(header);ro.observe($('sign'))}requestAnimationFrame(loop);
 (async()=>{try{store=await(window.claude?.use?cloudStore():localStore());hud()}catch{$('today').textContent='Not saving here';say('This view cannot save, so writing is switched off. Sign in and open the garden from your own account.')}})();

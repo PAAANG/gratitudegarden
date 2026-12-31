@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Gratitude garden",
+  "short_name": "Gratitude",
+  "description": "Write down the good things in your day and watch your own pixel garden bloom.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4a9c48",
+  "theme_color": "#4a9c48",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

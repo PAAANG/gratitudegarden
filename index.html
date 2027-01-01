@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Gratitude garden</title>
+<title>Gratitude Garden</title>
 <meta name="claude:search" content="A cosy pixel art gratitude journal set in a storybook countryside. You write three good things a day, attach a photo if you like, and each one makes a flower bloom in an all-green garden that you walk through as a little gardener or in first person, with a lily pond, a picnic table laid for tea and close-up flowers, cosy cottage rooms full of house plants, and a timber cottage at the end of the path. Writing more opens new places to travel to, such as a firefly wood, a glasshouse and a floating greenhouse, with rare flowers and decorations to place. Soft 8-bit music plays. A calendar journal lets you search and reread every entry. Also: gratitude diary, three good things.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Write down the good things in your day and watch your own pixel garden bloom.">
@@ -13,17 +13,17 @@
 <meta name="theme-color" content="#4a9c48">
 <meta name="apple-mobile-web-app-title" content="Gratitude">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Gratitude garden">
-<meta property="og:title" content="Gratitude garden">
+<meta property="og:site_name" content="Gratitude Garden">
+<meta property="og:title" content="Gratitude Garden">
 <meta property="og:description" content="Write down the good things in your day and watch your own pixel garden bloom.">
 <meta property="og:url" content="https://paaang.github.io/gratitudegarden/">
 <meta property="og:image" content="https://paaang.github.io/gratitudegarden/thumbnail.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A pixel art cottage garden full of flowers, with a girl waving, an orange cat and a wooden sign that says Gratitude garden">
+<meta property="og:image:alt" content="A pixel art cottage garden full of flowers, with a girl waving, an orange cat and a wooden sign that says Gratitude Garden">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gratitude garden">
+<meta name="twitter:title" content="Gratitude Garden">
 <meta name="twitter:description" content="Write down the good things in your day and watch your own pixel garden bloom.">
 <meta name="twitter:image" content="https://paaang.github.io/gratitudegarden/thumbnail.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
@@ -71,13 +71,13 @@ box-shadow:0 -4px 0 var(--wood),0 4px 0 var(--wood),-4px 0 0 var(--wood),4px 0 0
 </style>
 <canvas id="game" tabindex="0" aria-label="Your garden. Drag sideways to look around, drag down to walk forward, tap a flower to read it. The view button changes perspective."></canvas>
 <header class="hud" id="top"><canvas id="hw" aria-hidden="true"></canvas>
- <div id="sign"><h1 id="pname">Gratitude garden</h1></div>
+ <div id="sign"><h1 id="pname">Gratitude Garden</h1></div>
  <div id="opts"><button id="music" title="Music" aria-label="Music"><canvas class="ic" data-i="note" width="12" height="12" style="width:24px;height:24px"></canvas><span id="musicT">Music off</span></button><button id="light" title="Sky and season" aria-label="Sky and season"><canvas class="ic" data-i="sun" width="12" height="12" style="width:24px;height:24px"></canvas><span id="lightT">Real time</span></button><button id="view" title="Perspective" aria-label="Change perspective"><canvas class="ic" data-i="eye" width="12" height="12" style="width:24px;height:24px"></canvas><span id="viewT">Follow me</span></button><button id="door" title="Go in or out" aria-label="Go in or out of the cottage" hidden><canvas class="ic" data-i="door" width="12" height="12" style="width:24px;height:24px"></canvas><span id="doorT">Go inside</span></button><div id="tip" role="status"></div></div>
 </header>
 <div id="tag"><div id="today" aria-live="polite">Opening the gate…</div></div>
 <div class="hud" id="say" role="status" hidden><div><div id="sayW"><p id="sayT"></p></div><span id="sayE"></span><button id="sayB" class="go" hidden></button><button id="sayC" hidden></button><button id="sayX">OK</button></div></div>
 <div id="fade"></div>
-<main id="opn" aria-label="Opening page"><div id="opT"><canvas id="opS" aria-hidden="true"></canvas><h1>Gratitude<br> garden</h1></div><button id="opG" type="button" hidden>Tap anywhere</button><button id="opB" class="go" type="button">Start</button><p id="opC">© 2026 Paeng. All rights reserved.</p></main>
+<main id="opn" aria-label="Opening page"><div id="opT"><canvas id="opS" aria-hidden="true"></canvas><h1>Gratitude<br> Garden</h1></div><button id="opG" type="button" hidden>Tap anywhere</button><button id="opB" class="go" type="button">Start</button><button id="opH" type="button">How to play</button><p id="opC">© 2026 Paeng. All rights reserved.</p></main>
 <button id="mvX" type="button" aria-label="Cancel moving" title="Cancel" hidden><canvas width="32" height="32"></canvas></button>
 <div id="pad" hidden><div id="joy" role="application" aria-label="Walking pad. Drag to walk."><canvas id="joyB" width="58" height="58"></canvas><canvas id="joyK" width="26" height="26"></canvas></div></div>
 <nav class="hud" id="bar">
@@ -178,7 +178,8 @@ textarea{min-height:104px;resize:vertical;display:block;line-height:1.4}
 <dialog id="dM" aria-labelledby="mH"><div class="hd"><h2 id="mH">Travel</h2><button data-x>Close</button></div><div class="bd"><p id="dMt" style="margin:0"></p><div id="maps"></div></div></dialog>
 <dialog id="dShot" aria-labelledby="shH"><div class="hd"><h2 id="shH">Your picture</h2><button data-x>Close</button></div><div class="bd"><img id="shI" alt="The picture you just took of your garden"><video id="shV" muted loop playsinline hidden aria-label="Your picture as a video"></video><div id="shF" class="cr" role="group" aria-label="Frame style"></div><div id="shK" role="group" aria-label="Frame colour"></div><p id="shT" role="status"></p><div id="shB"><span id="shA0">Save as</span><button id="shS" class="go" type="button">Picture</button><button id="shG" class="go" type="button">GIF</button><button id="shW" class="go" type="button">Video</button><i></i><button id="shM" type="button">Add a message</button><button id="shA" type="button">Take another</button></div><div id="shL" role="group" aria-label="Choose a message" hidden></div></div></dialog>
 <dialog id="dN" aria-labelledby="nT"><div class="bd"><canvas id="nC" width="96" height="60" aria-hidden="true"></canvas><p id="nH">A note for you</p><h2 id="nT"></h2><p id="nP"></p><div id="nB"><button data-x type="button">Thank you</button></div></div></dialog>
-<dialog id="dK" aria-labelledby="kH"><div class="hd"><h2 id="kH">Sky and settings</h2><button data-x>Done</button></div><div class="bd"><h3>Season</h3><div id="kS" class="lg k2"></div><p id="kN" style="margin:8px 0 0"></p><h3>Time of day</h3><div id="kL" class="lg k2"></div><h3>Walking pad</h3><div id="kP" class="lg k2"></div><h3>Backup</h3><p style="margin:0 0 12px">Keep a copy of your writing, photos and garden, or open it on another device.</p><div class="lg k2"><button id="bkS" type="button">Save a backup</button><button id="bkO" type="button">Open a backup</button></div><input id="bkF" type="file" accept=".txt,.json,text/plain,application/json" hidden aria-label="Backup file"><p id="bkT" role="status" style="margin:12px 0 0;min-height:1.4em"></p></div></dialog>
+<dialog id="dHow" aria-labelledby="hwH"><div class="hd"><h2 id="hwH">How to play</h2><button data-x>Done</button></div><div class="bd"><ul id="hwL"><li><canvas data-k="bW" width="64" height="64" aria-hidden="true"></canvas><div><b>Write one good thing</b><p>Up to 5 a day. Each one grows a flower.</p></div></li><li><canvas data-k="pad" width="64" height="64" aria-hidden="true"></canvas><div><b>Walk around</b><p>Drag the round pad to walk. Drag the garden to look around.</p></div></li><li><canvas data-k="daisy" width="64" height="64" aria-hidden="true"></canvas><div><b>Tap a flower</b><p>Read what you wrote that day.</p></div></li><li><canvas data-k="mail" width="64" height="64" aria-hidden="true"></canvas><div><b>Open the mailbox</b><p>A kind note is waiting for you every day.</p></div></li><li><canvas data-k="bM" width="64" height="64" aria-hidden="true"></canvas><div><b>Find new places</b><p>The more you write, the more places and plants open.</p></div></li><li><canvas data-k="coin" width="64" height="64" aria-hidden="true"></canvas><div><b>Earn coins</b><p>Every writing gives you 10 coins for furniture and pets.</p></div></li><li><canvas data-k="bJ" width="64" height="64" aria-hidden="true"></canvas><div><b>Look back</b><p>All your writing and photos are in the journal.</p></div></li><li><canvas data-k="bC" width="64" height="64" aria-hidden="true"></canvas><div><b>Take a picture</b><p>Pick a pose, a feeling and a frame, then share it.</p></div></li></ul></div></dialog>
+<dialog id="dK" aria-labelledby="kH"><div class="hd"><h2 id="kH">Sky and settings</h2><button data-x>Done</button></div><div class="bd"><h3>Season</h3><div id="kS" class="lg k2"></div><p id="kN" style="margin:8px 0 0"></p><h3>Time of day</h3><div id="kL" class="lg k2"></div><h3>Walking pad</h3><div id="kP" class="lg k2"></div><h3>Backup</h3><p style="margin:0 0 12px">Keep a copy of your writing, photos and garden, or open it on another device.</p><div class="lg k2"><button id="bkS" type="button">Save a backup</button><button id="bkO" type="button">Open a backup</button></div><input id="bkF" type="file" accept=".txt,.json,text/plain,application/json" hidden aria-label="Backup file"><p id="bkT" role="status" style="margin:12px 0 0;min-height:1.4em"></p><button id="hwB" type="button">How to play</button><a id="kofi" href="https://ko-fi.com/puppadaa" target="_blank" rel="noopener"><canvas id="kofiC" width="16" height="14" aria-hidden="true"></canvas><span>Leave a tip</span></a></div></dialog>
 <dialog id="dL" aria-labelledby="lH"><div class="hd"><h2 id="lH">My character</h2><button data-x>Done</button></div><div class="bd"><div id="lP" aria-hidden="true"></div><div id="lT" class="lt"></div><div id="lG"></div></div></dialog>
 <dialog id="dD" aria-labelledby="dH"><div class="hd"><h2 id="dH">Home</h2><button data-x>Close</button></div><div class="bd"><div id="tabs"><button type="button" id="t-mine">My things</button><button type="button" id="t-shop">Shop</button><button type="button" id="t-pets">Pets</button></div><p id="coinL"><i></i><b id="coinN">0</b> coins</p><p id="nextD" style="margin:0"></p><button id="bL" type="button" style="margin:10px 4px">Change character</button><ul class="al" id="alD"></ul></div></dialog>
 <dialog id="dS" aria-labelledby="sH"><div class="hd"><h2 id="sH">Flowers</h2><button data-x>Close</button></div><div class="bd">
@@ -343,6 +344,18 @@ dialog{width:calc(100vw - 28px)}
 <style>
 #nB button{background:#7a4a2c;color:#fff1d2;box-shadow:0 -4px 0 #3f2417,0 4px 0 #3f2417,-4px 0 0 #3f2417,4px 0 0 #3f2417,inset 0 -4px 0 #5c351e,inset 0 4px 0 #a87045}
 #nB button:active{background:#69401f}#nB button:focus-visible{outline:3px solid #3f2417;outline-offset:7px}
+</style>
+<style>
+#kofi{display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:calc(100% - 12px);margin:16px auto 12px;padding:12px 24px 14px;min-height:48px;font-size:20px;line-height:1.1;text-decoration:none;background:#7a4a2c;color:#fff1d2;box-shadow:0 -4px 0 #3f2417,0 4px 0 #3f2417,-4px 0 0 #3f2417,4px 0 0 #3f2417,inset 0 -4px 0 #5c351e,inset 0 4px 0 #a87045}
+#kofi canvas{width:32px;height:28px;image-rendering:pixelated;flex:none}#kofi:active{background:#69401f}#kofi:focus-visible{outline:3px solid #3f2417;outline-offset:7px}
+</style>
+<style>
+#hwL{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:18px}#hwL li{display:flex;align-items:center;gap:18px;margin:0;padding:0;background:none;border:0;box-shadow:none}
+#hwL canvas{flex:none;width:64px;height:64px;padding:6px;box-sizing:border-box;image-rendering:pixelated;background:#7a4a2c;box-shadow:0 -4px 0 #3f2417,0 4px 0 #3f2417,-4px 0 0 #3f2417,4px 0 0 #3f2417,inset 0 -4px 0 #5c351e,inset 0 4px 0 #a87045;margin:4px}
+#hwL b{display:block;font-size:22px;line-height:1.15;font-weight:400;color:#8f2f2b}#hwL p{margin:4px 0 0;font-size:18px;line-height:1.35}
+#kofi{margin-top:26px}#hwB{display:flex;justify-content:center;width:max-content;margin:16px auto 0;padding:12px 24px 14px;min-height:48px;font-size:20px;line-height:1.1}
+#opn #opH{all:unset;box-sizing:border-box;position:relative;z-index:2;margin:0 0 clamp(14px,3vh,26px);min-height:48px;padding:10px 20px;display:flex;align-items:center;cursor:pointer;font-family:"Jersey 25","Noto Sans Thai","Arial Narrow",ui-rounded,system-ui,sans-serif;font-size:22px;line-height:1;color:#fff1d2;background:#7a4a2c;box-shadow:0 -4px 0 #3f2417,0 4px 0 #3f2417,-4px 0 0 #3f2417,4px 0 0 #3f2417,inset 0 -4px 0 #5c351e,inset 0 4px 0 #a87045}
+#opn #opH:focus-visible{outline:4px solid #ffe27a;outline-offset:8px}
 </style>
 <script>
 {
@@ -2520,6 +2533,7 @@ const bkOpen=async f=>{if(!f)return;if(!ready||!store||busy)return bkMsg('Your g
   home();bkMsg(n?`Welcome back! ${n} ${n===1?'writing':'writings'}${ph?` and ${ph} ${ph===1?'photo':'photos'}`:''} added.${lost?` ${lost} ${lost===1?'photo':'photos'} could not be added.`:''}`:fresh&&d.garden?'Your garden is back.':'Everything in this backup is already here.');sfx([72,76,79,84])
  }catch(e){bkMsg(e?.t||'That did not work. What was added so far is safe. Please try again.')}finally{B.forEach(b=>b.disabled=false);$('bkF').value=''}};
 $('bkS').onclick=bkSave;$('bkO').onclick=()=>$('bkF').click();$('bkF').onchange=()=>bkOpen($('bkF').files[0]);$('dK').addEventListener('close',()=>{bkMsg('');bkB=null});
+{const P={k:'#2c170d',w:'#fff6e2',s:'#e6cfa6',h:'#e0525c',d:'#b8324a',c:'#c98a4a'},G=['....s..s........','...s..s.........','kkkkkkkkkkkk....','kcccccccccck....','kwwwwwwwwwwkkkk.','kwwhhwwhhwskwwk.','kwhhhhhhhhsk..k.','kwhhhhhhhdsk..k.','kwwhhhhhdwskwwk.','kwwwhhhdwwskkk..','kwwwwhdwwwsk....','.kwwwwwwwsk.....','..kkkkkkkk......','................'],x=$('kofiC').getContext('2d');G.forEach((l,j)=>[...l].forEach((c,i)=>{if(P[c]){x.fillStyle=P[c];x.fillRect(i,j,1,1)}}))}
 const thumbs={};const thumb=i=>{const p=PLACES[i];if(thumbs[i])return thumbs[i];if(p.room){const o=mk(288,250),y=o.getContext('2d'),B=(RM&&RM.w===1000&&pl===i?RM:ROOMC[p.id+'2']??=buildRoom(p.id,2));y.imageSmoothingQuality='high';for(let a=0;a<288;a+=8)y.drawImage(p.id==='attic'?NSKY:SKY,a,-60);if(p.id==='nook'){y.fillStyle='#a9d8d2';y.fillRect(0,0,288,250)}y.drawImage(B.c,p.id==='living'?430:20,170,560,486,0,0,288,250);for(const l of B.lamps){const X=(l[0]-(p.id==='living'?430:20))*.514,Y=(l[1]-170)*.514,r=l[2]*.6;y.drawImage(AMB,X-r,Y-r,r*2,r*2)}B.slots.slice(0,9).forEach((s,n)=>{const c=inPlant(INDOOR[n*4%9].id,s[2],n,1),X=(s[0]-(p.id==='living'?430:20))*.514,Y=(s[1]-170)*.514;y.drawImage(c,X-c.width*.257,s[2]==='h'?Y:Y-c.foot*.514,c.width*.514,c.height*.514)});return thumbs[i]=o}const W=288+2*MX,t=mk(W,372),x=t.getContext('2d'),o=mk(288,250),y=o.getContext('2d'),S=scene(p.id);const R=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect((a|0)+MX,(b|0)+OY,w,h)};backdrop(p.id,x,R,rng(42),W);
  for(let a=0;a<288;a+=8)y.drawImage(p.night?NSKY:SKY,a,-70);if(i!==1){y.drawImage(p.night?NCLOUD[1]:CLOUD[1],-20,30);y.drawImage(p.night?NCLOUD[0]:CLOUD[0],196,54)}y.drawImage(t,-MX,-112);y.fillStyle=i===5?'#429fae':GRND[p.id][2];if(i)y.fillRect(0,i===5?180:220,288,80);else y.fillRect(0,216,288,80);
  if(S.x){y.imageSmoothingEnabled=true;y.drawImage(house32(20),S.x-108,S.y-208,216,200)}else y.drawImage(S.c,0,-112);y.globalAlpha=1;for(const f of S.x?[]:S.hbl.slice(0,60))bl(y,f[0]+(S.x?S.x-108:0),f[1]+(S.x?S.y-217:-22),...f[2]);
@@ -2640,6 +2654,10 @@ const opnGo=()=>{if(!OPN)return;const b=$('opn');OPN=false;TMP=null;const done=(
 /* sound may only begin after a touch, so the first tap wakes the music and then Start appears */
 const opnOpen=()=>{const b=$('opn');if(!b.classList.contains('gate'))return;b.classList.remove('gate');b.classList.add('open');$('opG').hidden=true;$('opB').focus({preventScroll:true})};
 if(mode&&(window.AudioContext||window.webkitAudioContext)){$('opn').classList.add('gate');$('opG').hidden=false;$('opG').onclick=()=>{setMusic(mode);opnOpen()};try{setMusic(mode)}catch{}setTimeout(()=>ac?.state==='running'&&opnOpen(),350)}
+/* ---------- how to play ---------- */
+const howArt=()=>{for(const c of document.querySelectorAll('#hwL canvas')){const k=c.dataset.k,x=c.getContext('2d');x.imageSmoothingEnabled=false;const put=q=>{const z=Math.max(1,Math.floor(Math.min(c.width/q.width,c.height/q.height))),f=q.width>c.width||q.height>c.height?Math.min(c.width/q.width,c.height/q.height):z;x.drawImage(q,Math.round((c.width-q.width*f)/2),Math.round((c.height-q.height*f)/2),q.width*f,q.height*f)};x.clearRect(0,0,c.width,c.height);
+ if(k==='pad'){x.drawImage($('joyB'),3,3);x.drawImage($('joyK'),25,13)}else if(k==='daisy'){const P={o:'#2f7a42',l:'#57b05a'},q=mk(20,24),g=q.getContext('2d'),b=bloS(C.pink,1);g.fillStyle=P.o;g.fillRect(9,11,2,13);g.fillRect(4,17,5,3);g.fillRect(11,15,5,3);g.fillStyle=P.l;g.fillRect(4,17,4,1);g.fillRect(12,15,4,1);g.drawImage(b,Math.round(10-b.width/2),Math.round(7-b.height/2));put(q)}else if(k==='mail')put($('nC'));else if(k==='coin'){const G=['...kkkkkk...','..kyyyyyyk..','.kylllllyok.','kylyyyyyyyok','kylyyooyyyok','kylyyolyyyok','kylyyolyyyok','kylyyooyyyok','kylyyyyyyyok','.kyyyyyyook.','..kooooook..','...kkkkkk...'],P={k:'#8a5a1a',y:'#ffd35a',l:'#fff2b0',o:'#d99a2e'},q=mk(12,12),g=q.getContext('2d');G.forEach((l,j)=>[...l].forEach((v,i)=>{if(P[v]){g.fillStyle=P[v];g.fillRect(i,j,1,1)}}));put(q)}else put($(k).querySelector('canvas'))}};
+const openHow=()=>{$('dHow').showModal();$('dHow').scrollTop=0;howArt()};$('opH').onclick=$('hwB').onclick=openHow;
 $('opB').onclick=()=>{sfx([67,72,76,79,84]);opnGo()};addEventListener('resize',()=>OPN&&opnSign());document.fonts?.ready.then(()=>OPN&&opnSign());opnSign();setTimeout(opnWave,1600);
 document.fonts?.ready.then(header);if(window.ResizeObserver){const ro=new ResizeObserver(header);ro.observe($('sign'))}requestAnimationFrame(loop);
 (async()=>{try{store=await(window.claude?.use?cloudStore():localStore());hud()}catch{$('today').textContent='Not saving here';say('This view cannot save, so writing is switched off. Sign in and open the garden from your own account.')}})();
